@@ -93,7 +93,7 @@ async function fetchWeather() {
 
         //3. Then return the data array
 
-        // return dataArray;
+        return data.daily;
 
 
     } catch (error) {
@@ -132,12 +132,17 @@ async function generateWeeklySummary() {
         // Note: Hint use Data Object
         // new Date(dateString);
         // and convert to localDateString
+        return new Date(dateString).toLocaleDateString('en-US', { weekday: 'long' });
     }
 
     function getWeatherCondition(rain, snowfall, windspeed) {
         // Pseudocode
         // 1. check if rainy > 0 assign "rainy", snowfall > 0 assign "snowy", windspeed> 15 assign "windy" else assign "sunny"
         // 2. return the assign 
+        if (rain > 0) return "Rainy";
+        else if (snowfall > 0) return "Snowy";
+        else if (windspeed > 15) return "Windy";
+        else return "Sunny";
     }
 
     console.log(
@@ -160,7 +165,12 @@ async function generateWeeklySummary() {
                 // 'Sunday: 17°C / 8°C (Sunny)',
                 // 'Monday: 17°C / 8°C (Sunny)',
                 // 'Tuesday: 19°C / 8°C (Sunny)'
-            })
+            const day = getWeekday(date);
+            const maxTemp = dailyData.temperature_2m_max[index];
+            const minTemp = dailyData.temperature_2m_min[index];
+            const condition = getWeatherCondition(dailyData.rain_sum[index], dailyData.snowfall_sum[index], dailyData.windspeed_10m_max[index]);
+            return `${day}: ${Math.round(maxTemp)}°C / ${Math.round(minTemp)}°C (${condition})`;
+        })
 
     );
 }
